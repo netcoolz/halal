@@ -3,7 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+// أضفنا Variants هنا لحل مشكلة النوع
+import { motion, Variants } from "framer-motion"; 
 import { Cairo } from "next/font/google";
 import { 
   Search, Menu, X, Gavel, ShoppingBag, ShieldCheck, Heart, 
@@ -16,10 +17,17 @@ const cairo = Cairo({
   display: 'swap',
 });
 
-// إعدادات الأنيميشن للظهور التدريجي
-const fadeInUp = {
+// إعدادات الأنيميشن مع تحديد النوع (Variants) لحل مشكلة الـ TypeScript
+const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
+  visible: { 
+    opacity: 1, 
+    y: 0, 
+    transition: { 
+      duration: 0.8, 
+      ease: "easeOut" // الآن سيقبلها المحرك كقيمة مدعومة
+    } 
+  }
 };
 
 export default function Home() {
@@ -34,7 +42,7 @@ export default function Home() {
   return (
     <div className={`min-h-screen bg-[#FBFBFE] text-[#0B2545] selection:bg-[#F37021] selection:text-white ${cairo.className}`} dir="rtl">
       
-      {/* === السوشيال ميديا الثابتة (يسار الشاشة) === */}
+      {/* === السوشيال ميديا الثابتة === */}
       <div className="fixed left-6 top-1/2 -translate-y-1/2 z-[100] flex flex-col gap-5">
         <motion.a whileHover={{ scale: 1.2, x: 5 }} href="#" className="bg-[#25D366] text-white p-4 rounded-2xl shadow-2xl flex items-center justify-center border border-white/20">
           <MessageCircle size={24} />
@@ -71,12 +79,12 @@ export default function Home() {
       <section className="relative h-[85vh] flex items-center pt-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
          <Image 
-      src="/hero3.png" 
-      fill 
-      alt="Hero" 
-      className="object-cover" 
-      priority 
-    />
+          src="/hero3.png" 
+          fill 
+          alt="Hero" 
+          className="object-cover" 
+          priority 
+        />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0B2545] via-[#0B2545]/80 to-transparent"></div>
         </div>
 
@@ -93,7 +101,6 @@ export default function Home() {
               عالم الحلال <br/> <span className="text-[#F37021]">بين يديك</span>
             </motion.h1>
             
-            {/* === 3. محرك البحث (بارز جداً) === */}
             <motion.div 
               initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
               className="relative z-50 flex flex-col md:flex-row bg-white/95 backdrop-blur-md p-3 rounded-[25px] shadow-[0_20px_50px_rgba(0,0,0,0.3)] max-w-2xl mt-10 border-2 border-[#F37021]/30"
@@ -196,7 +203,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* === 8. الفوتر الفخم جداً (LUXURY DARK FOOTER) === */}
+      {/* === 8. الفوتر الفخم === */}
       <footer className="bg-[#050B14] text-white pt-24 pb-12 rounded-t-[60px] shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
         <div className="max-w-[1300px] mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-start gap-16 pb-20 border-b border-white/5">
@@ -238,6 +245,7 @@ export default function Home() {
   );
 }
 
+// البيانات الثابتة
 const mainCats = [
   { title: "سوق الحلال", desc: "بيع وشراء مباشر", img: "/buy.png", link: "#market" },
   { title: "المزادات", desc: "مزايدات حية ومباشرة", img: "/auction.png", link: "#auctions" },
